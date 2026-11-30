@@ -1,0 +1,12 @@
+{
+  "name": "echo-abyss-sprite-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pixel art sprite generator for Echo Abyss Godot 4 game",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

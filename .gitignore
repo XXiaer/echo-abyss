@@ -1,0 +1,8 @@
+.godot/
+.vscode/
+.superpowers/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+releases/

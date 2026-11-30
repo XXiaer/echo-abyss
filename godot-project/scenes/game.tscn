@@ -1,0 +1,100 @@
+[gd_scene load_steps=5 format=3 uid="uid://cgame001"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/map_renderer.gd" id="2_map_script"]
+[ext_resource type="Script" path="res://scripts/darkness_controller.gd" id="3_dark_script"]
+[ext_resource type="Shader" path="res://assets/shaders/crt.gdshader" id="4_crt_shader"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="MapRenderer" type="Node2D" parent="."]
+script = ExtResource("2_map_script")
+z_index = 0
+
+[node name="EntityLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="PlayerSpawn" type="Marker2D" parent="EntityLayer"]
+
+[node name="MonsterSpawn" type="Marker2D" parent="EntityLayer"]
+
+[node name="Fragments" type="Node2D" parent="EntityLayer"]
+
+[node name="ExitGate" type="Sprite2D" parent="EntityLayer"]
+visible = false
+centered = true
+
+[node name="DarknessLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="DarknessOverlay" type="ColorRect" parent="DarknessLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.01, 0.06, 0.96)
+script = ExtResource("3_dark_script")
+
+[node name="SonarLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="CRTLayer" type="CanvasLayer" parent="."]
+layer = 90
+
+[node name="CRTOverlay" type="ColorRect" parent="CRTLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 1, 1, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="HUDPanel" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="FragmentLabel" type="Label" parent="HUD/HUDPanel"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 30.0
+text = "Fragments: 0/3"
+
+[node name="ChargeBar" type="ProgressBar" parent="HUD/HUDPanel"]
+offset_left = 10.0
+offset_top = 35.0
+offset_right = 150.0
+offset_bottom = 50.0
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="MonsterLabel" type="Label" parent="HUD/HUDPanel"]
+offset_left = 10.0
+offset_top = 55.0
+offset_right = 200.0
+offset_bottom = 75.0
+text = "Monster: Sleeping"
+
+[node name="FloorLabel" type="Label" parent="HUD/HUDPanel"]
+offset_left = 540.0
+offset_top = 10.0
+offset_right = 630.0
+offset_bottom = 30.0
+text = "B1"
+
+[node name="MessageLabel" type="Label" parent="HUD/HUDPanel"]
+offset_left = 170.0
+offset_top = 450.0
+offset_right = 470.0
+offset_bottom = 475.0
+text = ""
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+zoom = Vector2(2, 2)
+limit_smoothed = true

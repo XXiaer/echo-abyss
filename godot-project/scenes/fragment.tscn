@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfragment001"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fragments/fragment.png" id="1_tex"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [
+	{
+		"frames": [
+			{
+				"duration": 1.0,
+				"texture": ExtResource("1_tex"),
+				"rect": Rect2(0, 0, 16, 16)
+			},
+			{
+				"duration": 1.0,
+				"texture": ExtResource("1_tex"),
+				"rect": Rect2(16, 0, 16, 16)
+			},
+			{
+				"duration": 1.0,
+				"texture": ExtResource("1_tex"),
+				"rect": Rect2(32, 0, 16, 16)
+			},
+			{
+				"duration": 1.0,
+				"texture": ExtResource("1_tex"),
+				"rect": Rect2(48, 0, 16, 16)
+			}
+		],
+		"loop": true,
+		"name": &"pulse",
+		"speed": 4.0
+	}
+]
+
+[sub_resource type="CircleShape2D" id="pickup_area"]
+radius = 10.0
+
+[node name="Fragment" type="Area2D"]
+collision_layer = 4
+collision_mask = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("frames")
+animation = &"pulse"
+centered = true
+playing = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("pickup_area")
+
+[node name="GlowLight" type="PointLight2D" parent="."]
+enabled = true
+color = Color(0, 0.9, 0.3, 1)
+energy = 0.6
+range = 24.0
